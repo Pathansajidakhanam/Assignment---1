@@ -1,16 +1,14 @@
+# ASSIGNMENT - 2
 
-Assignment 2
 
-# 1. SECOND LARGEST DISTINCT ELEMENT
-
-def second_largest(a):
+# 1. Second Largest Distinct Element
+def second_largest(numbers):
     largest = None
     second = None
 
-    for x in a:
+    for x in numbers:
         if largest is None or x > largest:
-            if x != largest:
-                second = largest
+            second = largest
             largest = x
         elif x != largest:
             if second is None or x > second:
@@ -21,54 +19,33 @@ def second_largest(a):
     return second
 
 
-print("\n1. SECOND LARGEST DISTINCT ELEMENT")
-n = int(input("Enter number of elements: "))
-a = []
+# 2. Rotate a List by K Positions
+def rotate_list(numbers, k):
+    n = len(numbers)
 
-for i in range(n):
-    a.append(int(input()))
+    if n == 0:
+        return []
 
-print("Result:", second_largest(a))
-
-
-# 2. ROTATE A LIST BY K POSITIONS
-
-def rotate_list(a, k):
-    n = len(a)
     k = k % n
-    result = []
+    if k == 0:
+        return numbers
 
-    for i in range(n-k, n):
-        result.append(a[i])
-
-    for i in range(n-k):
-        result.append(a[i])
-
-    return result
+    return numbers[n-k:] + numbers[:n-k]
 
 
-print("\n2. ROTATE A LIST")
-n = int(input("Enter number of elements: "))
-a = []
+# 3. Maximum Sum of a Contiguous Subarray
+def maximum_subarray(numbers):
+    if len(numbers) == 0:
+        return 0
 
-for i in range(n):
-    a.append(int(input()))
+    current = numbers[0]
+    maximum = numbers[0]
 
-k = int(input("Enter rotation value: "))
-print("Result:", *rotate_list(a, k))
-
-
-# 3. MAXIMUM SUM OF CONTIGUOUS SUBARRAY
-
-def maximum_sum(a):
-    current = a[0]
-    maximum = a[0]
-
-    for i in range(1, len(a)):
-        if current + a[i] > a[i]:
-            current += a[i]
+    for i in range(1, len(numbers)):
+        if current + numbers[i] > numbers[i]:
+            current = current + numbers[i]
         else:
-            current = a[i]
+            current = numbers[i]
 
         if current > maximum:
             maximum = current
@@ -76,116 +53,40 @@ def maximum_sum(a):
     return maximum
 
 
-print("\n3. MAXIMUM SUBARRAY SUM")
-n = int(input("Enter number of elements: "))
-a = []
-
-for i in range(n):
-    a.append(int(input()))
-
-print("Result:", maximum_sum(a))
-
-
-# 4. FREQUENCY OF A TUPLE ELEMENT
-
-def frequency(t, x):
+# 4. Frequency of a Tuple Element
+def tuple_frequency(values, target):
     count = 0
 
-    for i in t:
-        if i == x:
+    for x in values:
+        if x == target:
             count += 1
 
     return count
 
 
-print("\n4. TUPLE ELEMENT FREQUENCY")
-n = int(input("Enter number of elements: "))
-a = []
-
-for i in range(n):
-    a.append(int(input()))
-
-t = tuple(a)
-x = int(input("Enter target element: "))
-print("Result:", frequency(t, x))
+# 5. Sort Students Based on Marks
+def sort_students(students):
+    return sorted(students, key=lambda x: (-x[1], x[0]))
 
 
-# 5. SORT STUDENTS BASED ON MARKS
-
-def sort_students(a):
-    n = len(a)
-
-    for i in range(n):
-        for j in range(n-i-1):
-            if a[j][1] < a[j+1][1]:
-                a[j], a[j+1] = a[j+1], a[j]
-            elif a[j][1] == a[j+1][1]:
-                if a[j][0] > a[j+1][0]:
-                    a[j], a[j+1] = a[j+1], a[j]
-
-    return a
-
-
-print("\n5. SORT STUDENTS")
-n = int(input("Enter number of students: "))
-students = []
-
-for i in range(n):
-    name, marks = input("Enter name and marks: ").split()
-    students.append((name, int(marks)))
-
-for name, marks in sort_students(students):
-    print(name, marks)
-
-
-# 6. COMMON ELEMENTS BETWEEN TWO LISTS
-
+# 6. Common Elements Between Two Lists
 def common_elements(a, b):
     result = []
 
     for x in a:
-        found = False
-
-        for y in b:
-            if x == y:
-                found = True
-                break
-
-        if found and x not in result:
+        if x in b and x not in result:
             result.append(x)
 
-    for i in range(len(result)):
-        for j in range(len(result)-i-1):
-            if result[j] > result[j+1]:
-                result[j], result[j+1] = result[j+1], result[j]
+    result.sort()
+
+    if len(result) == 0:
+        return [-1]
 
     return result
 
 
-print("\n6. COMMON ELEMENTS")
-n = int(input("Enter first list size: "))
-a = []
-
-for i in range(n):
-    a.append(int(input()))
-
-m = int(input("Enter second list size: "))
-b = []
-
-for i in range(m):
-    b.append(int(input()))
-
-result = common_elements(a, b)
-
-if len(result) == 0:
-    print(-1)
-else:
-    print(*result)
-
-
-# 7. UNIQUE ELEMENTS ACROSS TWO LISTS
-
-def unique_elements(a, b):
+# 7. Symmetric Difference
+def symmetric_difference(a, b):
     result = []
 
     for x in a:
@@ -196,82 +97,37 @@ def unique_elements(a, b):
         if x not in a and x not in result:
             result.append(x)
 
-    for i in range(len(result)):
-        for j in range(len(result)-i-1):
-            if result[j] > result[j+1]:
-                result[j], result[j+1] = result[j+1], result[j]
+    result.sort()
+
+    if len(result) == 0:
+        return "Empty"
 
     return result
 
 
-print("\n7. SYMMETRIC DIFFERENCE")
-n = int(input("Enter first list size: "))
-a = []
-
-for i in range(n):
-    a.append(int(input()))
-
-m = int(input("Enter second list size: "))
-b = []
-
-for i in range(m):
-    b.append(int(input()))
-
-print("Result:", *unique_elements(a, b))
-
-
-# 8. WORD FREQUENCY COUNTER
-
+# 8. Word Frequency Counter
 def word_frequency(sentence):
-    words = []
-    word = ""
-
-    for ch in sentence:
-        if ch != " ":
-            word += ch.lower()
-        elif word != "":
-            words.append(word)
-            word = ""
-
-    if word != "":
-        words.append(word)
-
+    words = sentence.lower().split()
     frequency = {}
 
-    for w in words:
-        if w in frequency:
-            frequency[w] += 1
+    for word in words:
+        if word in frequency:
+            frequency[word] += 1
         else:
-            frequency[w] = 1
-
-    keys = []
-
-    for key in frequency:
-        keys.append(key)
-
-    for i in range(len(keys)):
-        for j in range(len(keys)-i-1):
-            if keys[j] > keys[j+1]:
-                keys[j], keys[j+1] = keys[j+1], keys[j]
+            frequency[word] = 1
 
     result = []
-
-    for key in keys:
-        result.append((key, frequency[key]))
+    for word in sorted(frequency):
+        result.append((word, frequency[word]))
 
     return result
 
 
-print("\n8. WORD FREQUENCY")
-sentence = input("Enter a sentence: ")
-
-for word, count in word_frequency(sentence):
-    print(word, count)
-
-
-# 9. STUDENT WITH HIGHEST MARKS
-
+# 9. Student with Highest Marks
 def highest_marks(students):
+    if len(students) == 0:
+        return []
+
     highest = None
 
     for name in students:
@@ -279,34 +135,16 @@ def highest_marks(students):
             highest = students[name]
 
     result = []
-
     for name in students:
         if students[name] == highest:
             result.append(name)
 
-    for i in range(len(result)):
-        for j in range(len(result)-i-1):
-            if result[j] > result[j+1]:
-                result[j], result[j+1] = result[j+1], result[j]
-
+    result.sort()
     return result
 
 
-print("\n9. HIGHEST MARKS")
-n = int(input("Enter number of students: "))
-students = {}
-
-for i in range(n):
-    name, marks = input("Enter name and marks: ").split()
-    students[name] = int(marks)
-
-for name in highest_marks(students):
-    print(name)
-
-
-# 10. MERGE TWO DICTIONARIES
-
-def merge_dicts(d1, d2):
+# 10. Merge Two Dictionaries
+def merge_dictionaries(d1, d2):
     result = {}
 
     for key in d1:
@@ -318,153 +156,85 @@ def merge_dicts(d1, d2):
         else:
             result[key] = d2[key]
 
-    keys = []
+    final = []
+    for key in sorted(result):
+        final.append((key, result[key]))
 
-    for key in result:
-        keys.append(key)
-
-    for i in range(len(keys)):
-        for j in range(len(keys)-i-1):
-            if keys[j] > keys[j+1]:
-                keys[j], keys[j+1] = keys[j+1], keys[j]
-
-    output = []
-
-    for key in keys:
-        output.append((key, result[key]))
-
-    return output
+    return final
 
 
-print("\n10. MERGE DICTIONARIES")
-n = int(input("Enter first dictionary size: "))
-d1 = {}
-
-for i in range(n):
-    name, qty = input("Enter product and quantity: ").split()
-    d1[name] = int(qty)
-
-m = int(input("Enter second dictionary size: "))
-d2 = {}
-
-for i in range(m):
-    name, qty = input("Enter product and quantity: ").split()
-    d2[name] = int(qty)
-
-for name, qty in merge_dicts(d1, d2):
-    print(name, qty)
-
-
-# 11. CHECK ANAGRAM STRINGS
-
-def anagram(s1, s2):
-    a = ""
-    b = ""
-
-    for ch in s1:
-        if ch != " ":
-            a += ch.lower()
-
-    for ch in s2:
-        if ch != " ":
-            b += ch.lower()
+# 11. Check Anagrams
+def check_anagram(a, b):
+    a = a.replace(" ", "").lower()
+    b = b.replace(" ", "").lower()
 
     if len(a) != len(b):
-        return False
+        return "Not Anagram"
+
+    count = {}
 
     for ch in a:
-        count1 = 0
-        count2 = 0
+        if ch in count:
+            count[ch] += 1
+        else:
+            count[ch] = 1
 
-        for x in a:
-            if x == ch:
-                count1 += 1
+    for ch in b:
+        if ch not in count:
+            return "Not Anagram"
+        count[ch] -= 1
 
-        for x in b:
-            if x == ch:
-                count2 += 1
+    for ch in count:
+        if count[ch] != 0:
+            return "Not Anagram"
 
-        if count1 != count2:
-            return False
-
-    return True
-
-
-print("\n11. ANAGRAM CHECKER")
-s1 = input("Enter first string: ")
-s2 = input("Enter second string: ")
-
-if anagram(s1, s2):
-    print("Anagram")
-else:
-    print("Not Anagram")
+    return "Anagram"
 
 
-# 12. FIRST NON-REPEATING CHARACTER
-
+# 12. First Non-Repeating Character
 def first_non_repeating(s):
-    for i in range(len(s)):
-        count = 0
+    frequency = {}
 
-        for j in range(len(s)):
-            if s[i] == s[j]:
-                count += 1
+    for ch in s:
+        if ch in frequency:
+            frequency[ch] += 1
+        else:
+            frequency[ch] = 1
 
-        if count == 1:
-            return s[i]
+    for ch in s:
+        if frequency[ch] == 1:
+            return ch
 
     return -1
 
 
-print("\n12. FIRST NON-REPEATING CHARACTER")
-s = input("Enter a string: ")
-print("Result:", first_non_repeating(s))
-
-
-# 13. REVERSE WORDS WITHOUT REVERSING CHARACTERS
-
+# 13. Reverse Words Without Reversing Characters
 def reverse_words(sentence):
-    words = []
-    word = ""
+    words = sentence.split()
 
-    for ch in sentence:
-        if ch != " ":
-            word += ch
-        elif word != "":
-            words.append(word)
-            word = ""
+    if len(words) == 0:
+        return ""
 
-    if word != "":
-        words.append(word)
-
-    result = ""
-
+    result = []
     for i in range(len(words)-1, -1, -1):
-        result += words[i]
+        result.append(words[i])
 
-        if i != 0:
-            result += " "
-
-    return result
+    return " ".join(result)
 
 
-print("\n13. REVERSE WORDS")
-sentence = input("Enter a sentence: ")
-print(reverse_words(sentence))
-
-
-# 14. LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS
-
+# 14. Longest Substring Without Repeating Characters
 def longest_substring(s):
     start = 0
     maximum = 0
+    last_seen = {}
 
     for i in range(len(s)):
-        for j in range(start, i):
-            if s[i] == s[j]:
-                start = j + 1
-                break
+        ch = s[i]
 
+        if ch in last_seen and last_seen[ch] >= start:
+            start = last_seen[ch] + 1
+
+        last_seen[ch] = i
         length = i - start + 1
 
         if length > maximum:
@@ -473,52 +243,32 @@ def longest_substring(s):
     return maximum
 
 
-print("\n14. LONGEST SUBSTRING")
-s = input("Enter a string: ")
-print("Result:", longest_substring(s))
-
-
-# 15. PRIME NUMBER CHECKER
-
+# 15. Prime Number Checker
 def is_prime(n):
-    if n < 2:
+    if n <= 1:
         return False
 
-    for i in range(2, n):
+    i = 2
+    while i * i <= n:
         if n % i == 0:
             return False
+        i += 1
 
     return True
 
 
-print("\n15. PRIME NUMBER CHECKER")
-n = int(input("How many numbers? "))
-
-for i in range(n):
-    num = int(input("Enter number: "))
-
-    if is_prime(num):
-        print("Prime")
-    else:
-        print("Not Prime")
-
-
-# 16. FACTORIAL USING RECURSION
-
+# 16. Factorial Using Recursion
 def factorial(n):
+    if n < 0:
+        return -1
+
     if n == 0 or n == 1:
         return 1
 
-    return n * factorial(n-1)
+    return n * factorial(n - 1)
 
 
-print("\n16. FACTORIAL")
-n = int(input("Enter a number: "))
-print("Factorial:", factorial(n))
-
-
-# 17. CALCULATE EMPLOYEE SALARY
-
+# 17. Calculate Employee Salary
 def calculate_salary(basic, hra=None, da=None, bonus=0):
     if hra is None:
         hra = basic * 0.10
@@ -526,384 +276,162 @@ def calculate_salary(basic, hra=None, da=None, bonus=0):
     if da is None:
         da = basic * 0.05
 
-    total = basic + hra + da + bonus
-
-    return total
+    return basic + hra + da + bonus
 
 
-print("\n17. EMPLOYEE SALARY")
-basic = float(input("Enter basic salary: "))
-hra = input("Enter HRA (press Enter for default): ")
-da = input("Enter DA (press Enter for default): ")
-bonus = float(input("Enter bonus: "))
-
-if hra == "":
-    hra = None
-else:
-    hra = float(hra)
-
-if da == "":
-    da = None
-else:
-    da = float(da)
-
-print("Total salary:", calculate_salary(basic, hra, da, bonus))
-
-
-# 18. SUM USING VARIABLE LENGTH ARGUMENTS
-
+# 18. Sum of Any Number of Arguments
 def calculate_sum(*args):
     total = 0
 
-    for num in args:
-        total += num
+    for x in args:
+        total += x
 
     return total
 
 
-print("\n18. SUM OF NUMBERS")
-n = int(input("Enter number of elements: "))
-numbers = []
-
-for i in range(n):
-    numbers.append(int(input()))
-
-print("Sum:", calculate_sum(*numbers))
-
-
-# 19. STUDENT DETAILS USING KEYWORD ARGUMENTS
-
+# 19. Student Details Using Keyword Arguments
 def student_details(**kwargs):
-    keys = []
-
-    for key in kwargs:
-        keys.append(key)
-
-    for i in range(len(keys)):
-        for j in range(len(keys)-i-1):
-            if keys[j] > keys[j+1]:
-                keys[j], keys[j+1] = keys[j+1], keys[j]
-
     result = []
 
-    for key in keys:
+    for key in sorted(kwargs):
         result.append((key, kwargs[key]))
 
     return result
 
 
-print("\n19. STUDENT DETAILS")
-answer = student_details(
-    name=input("Enter name: "),
-    branch=input("Enter branch: "),
-    year=input("Enter year: "),
-    college=input("Enter college: ")
-)
-
-for key, value in answer:
-    if value != "":
-        print(key + ":", value)
+# 20. Sort Numbers Based on Their Last Digit
+def sort_last_digit(numbers):
+    return sorted(numbers, key=lambda x: (abs(x) % 10, x))
 
 
-# 20. SORT NUMBERS BASED ON LAST DIGIT
-
-def sort_numbers(a):
-    key = lambda x: (abs(x) % 10, x)
-
-    for i in range(len(a)):
-        for j in range(len(a)-i-1):
-            if key(a[j]) > key(a[j+1]):
-                a[j], a[j+1] = a[j+1], a[j]
-
-    return a
+# 21. Filter Even Numbers Using Lambda
+def filter_even(numbers):
+    return list(filter(lambda x: x % 2 == 0, numbers))
 
 
-print("\n20. SORT BY LAST DIGIT")
-n = int(input("Enter number of elements: "))
-a = []
-
-for i in range(n):
-    a.append(int(input()))
-
-print(*sort_numbers(a))
+# 22. Square Elements Using Lambda and Map
+def square_numbers(numbers):
+    return list(map(lambda x: x * x, numbers))
 
 
-# 21. FILTER EVEN NUMBERS USING LAMBDA
+# 23. Rank Employees Based on Salary
+def rank_employees(employees):
+    return sorted(employees, key=lambda x: (-x[1], x[0]))
 
-def even_numbers(a):
-    check = lambda x: x % 2 == 0
+
+# 24. Find Duplicate Elements
+def find_duplicates(numbers):
+    frequency = {}
+
+    for x in numbers:
+        if x in frequency:
+            frequency[x] += 1
+        else:
+            frequency[x] = 1
+
     result = []
+    for x in frequency:
+        if frequency[x] > 1:
+            result.append(x)
 
-    for num in a:
-        if check(num):
-            result.append(num)
+    result.sort()
+
+    if len(result) == 0:
+        return [-1]
 
     return result
 
 
-print("\n21. EVEN NUMBERS")
-n = int(input("Enter number of elements: "))
-a = []
-
-for i in range(n):
-    a.append(int(input()))
-
-result = even_numbers(a)
-
-if len(result) == 0:
-    print("Empty")
-else:
-    print(*result)
-
-
-# 22. SQUARE NUMBERS USING LAMBDA
-
-def square_numbers(a):
-    square = lambda x: x * x
-    result = []
-
-    for num in a:
-        result.append(square(num))
-
-    return result
-
-
-print("\n22. SQUARE NUMBERS")
-n = int(input("Enter number of elements: "))
-a = []
-
-for i in range(n):
-    a.append(int(input()))
-
-print(*square_numbers(a))
-
-
-# 23. RANK EMPLOYEES BASED ON SALARY
-
-def rank_employees(a):
-    key = lambda x: (-x[1], x[0])
-
-    for i in range(len(a)):
-        for j in range(len(a)-i-1):
-            if key(a[j]) > key(a[j+1]):
-                a[j], a[j+1] = a[j+1], a[j]
-
-    return a
-
-
-print("\n23. EMPLOYEE RANKING")
-n = int(input("Enter number of employees: "))
-employees = []
-
-for i in range(n):
-    name, salary = input("Enter name and salary: ").split()
-    employees.append((name, int(salary)))
-
-for name, salary in rank_employees(employees):
-    print(name, salary)
-
-
-# 24. FIND DUPLICATE ELEMENTS
-
-def find_duplicates(a):
-    result = []
-
-    for i in range(len(a)):
-        count = 0
-
-        for j in range(len(a)):
-            if a[i] == a[j]:
-                count += 1
-
-        if count > 1 and a[i] not in result:
-            result.append(a[i])
-
-    for i in range(len(result)):
-        for j in range(len(result)-i-1):
-            if result[j] > result[j+1]:
-                result[j], result[j+1] = result[j+1], result[j]
-
-    return result
-
-
-print("\n24. FIND DUPLICATES")
-n = int(input("Enter number of elements: "))
-a = []
-
-for i in range(n):
-    a.append(int(input()))
-
-result = find_duplicates(a)
-
-if len(result) == 0:
-    print(-1)
-else:
-    print(*result)
-
-
-# 25. GROUP WORDS BY FIRST CHARACTER
-
+# 25. Group Words by Their First Character
 def group_words(words):
     groups = {}
 
     for word in words:
-        first = word[0].lower()
+        if len(word) == 0:
+            continue
 
-        if first in groups:
-            groups[first].append(word)
-        else:
-            groups[first] = [word]
+        key = word[0].lower()
 
-    keys = []
+        if key not in groups:
+            groups[key] = []
 
-    for key in groups:
-        keys.append(key)
-
-    for i in range(len(keys)):
-        for j in range(len(keys)-i-1):
-            if keys[j] > keys[j+1]:
-                keys[j], keys[j+1] = keys[j+1], keys[j]
+        groups[key].append(word)
 
     result = []
 
-    for key in keys:
-        group = groups[key]
-
-        for i in range(len(group)):
-            for j in range(len(group)-i-1):
-                if group[j].lower() > group[j+1].lower():
-                    group[j], group[j+1] = group[j+1], group[j]
-
-        line = key + ":"
-
-        for word in group:
-            line += " " + word
-
-        result.append(line)
+    for key in sorted(groups):
+        groups[key].sort(key=lambda x: x.lower())
+        result.append((key, groups[key]))
 
     return result
 
 
-print("\n25. GROUP WORDS")
-n = int(input("Enter number of words: "))
-words = []
+# 26. Find the Most Frequent Element
+def most_frequent(numbers):
+    if len(numbers) == 0:
+        return -1
 
-for i in range(n):
-    words.append(input("Enter word: "))
+    frequency = {}
 
-for line in group_words(words):
-    print(line)
+    for x in numbers:
+        if x in frequency:
+            frequency[x] += 1
+        else:
+            frequency[x] = 1
 
+    best = None
+    highest_count = 0
 
-# 26. MOST FREQUENT ELEMENT
-
-def most_frequent(a):
-    best = a[0]
-    maximum = 0
-
-    for i in range(len(a)):
-        count = 0
-
-        for j in range(len(a)):
-            if a[i] == a[j]:
-                count += 1
-
-        if count > maximum:
-            maximum = count
-            best = a[i]
-
-        elif count == maximum and a[i] < best:
-            best = a[i]
+    for x in frequency:
+        if frequency[x] > highest_count:
+            highest_count = frequency[x]
+            best = x
+        elif frequency[x] == highest_count and x < best:
+            best = x
 
     return best
 
 
-print("\n26. MOST FREQUENT ELEMENT")
-n = int(input("Enter number of elements: "))
-a = []
-
-for i in range(n):
-    a.append(int(input()))
-
-print("Result:", most_frequent(a))
-
-
-# 27. APPLY DISCOUNT TO PRODUCTS
-
+# 27. Apply Discount to Products
 def apply_discount(products, discount):
-    calculate = lambda price: price - (price * discount / 100)
+    names = sorted(products)
 
-    names = []
-
-    for name in products:
-        names.append(name)
-
-    for i in range(len(names)):
-        for j in range(len(names)-i-1):
-            if names[j] > names[j+1]:
-                names[j], names[j+1] = names[j+1], names[j]
+    prices = list(map(
+        lambda name: products[name] - (products[name] * discount / 100),
+        names
+    ))
 
     result = []
 
-    for name in names:
-        price = calculate(products[name])
-        result.append((name, price))
+    for i in range(len(names)):
+        result.append((names[i], prices[i]))
 
     return result
 
 
-print("\n27. PRODUCT DISCOUNT")
-n = int(input("Enter number of products: "))
-products = {}
-
-for i in range(n):
-    name, price = input("Enter product and price: ").split()
-    products[name] = float(price)
-
-discount = float(input("Enter discount percentage: "))
-
-for name, price in apply_discount(products, discount):
-    print(name, "%.2f" % price)
-
-
-# 28. BALANCED PARENTHESES
-
+# 28. Balanced Parentheses
 def balanced_parentheses(s):
     stack = []
+    pairs = {')': '(', '}': '{', ']': '['}
 
     for ch in s:
-        if ch == "(" or ch == "{" or ch == "[":
+        if ch == '(' or ch == '{' or ch == '[':
             stack.append(ch)
 
-        elif ch == ")" or ch == "}" or ch == "]":
-
+        elif ch == ')' or ch == '}' or ch == ']':
             if len(stack) == 0:
-                return False
+                return "Not Balanced"
 
-            opening = stack.pop()
+            if stack[-1] != pairs[ch]:
+                return "Not Balanced"
 
-            if opening == "(" and ch != ")":
-                return False
-
-            if opening == "{" and ch != "}":
-                return False
-
-            if opening == "[" and ch != "]":
-                return False
+            stack.pop()
 
     if len(stack) == 0:
-        return True
+        return "Balanced"
 
-    return False
-
-
-print("\n28. BALANCED PARENTHESES")
-s = input("Enter brackets: ")
-
-if balanced_parentheses(s):
-    print("Balanced")
-else:
-    print("Not Balanced")
+    return "Not Balanced"  
 
 
-print("\nALL 28 PROGRAMS COMPLETED!")
+
+  

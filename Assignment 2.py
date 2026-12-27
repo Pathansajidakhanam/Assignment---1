@@ -1,6 +1,5 @@
-=========================================
-# ASSIGNMENT 2 =========================================
 
+Assignment 2
 
 # 1. SECOND LARGEST DISTINCT ELEMENT
 
